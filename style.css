@@ -1,0 +1,158 @@
+body {
+  background: url('img/background.jpg') no-repeat center fixed;
+  background-size: cover;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column; /* اس سے Header اوپر آ جائے گا */
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+/* ===== ANIMATED HEADER & FOOTER ===== */
+.site-header, .site-footer {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.9); /* اندر کالا */
+  color: white;
+  position: relative; /* لازمی ہے */
+  z-index: 1;
+  flex-shrink: 0;
+}
+.logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #0080ff;
+  margin-bottom: 10px;
+}
+
+.site-header::before, .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  background-size: 400%;
+  border-radius: 0px; /* Header/Footer کے لیے سیدھا */
+  z-index: -1;
+  animation: glowing 20s linear infinite; /* یہ لائن حرکت دے گی */
+}
+
+.site-header h1, .site-footer p {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 0;
+  color: #ffd700; /* سونے والا ٹیکسٹ */
+}
+
+/* Footer کے کونے تھوڑے گول کر دیں تو اچھا لگے گا */
+.site-footer::before {
+    border-radius: 0px;
+}
+
+/* ===== BOX STYLE - یہ والا پہلے جیسا ہی ہے ===== */
+.box {
+  background: rgba(0, 0, 0, 0.85);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  text-align: center;
+  color: white;
+  width: 90%;
+  max-width: 500px;
+  border: 4px solid transparent;
+  background-image: linear-gradient(#000, #000), 
+    linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: glowing 20s linear infinite;
+  background-size: 400%;
+}
+
+@keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+.box h1 { color: #ffd700; }
+.box p { color: #ddd; }
+
+.input-group {
+  display: flex;
+  margin: 20px 0;
+}
+.input-group input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px 0 0 10px;
+  outline: none;
+  font-size: 16px;
+}
+.input-group button {
+  padding: 12px 20px;
+  border: none;
+  background: #ffd700;
+  color: black;
+  font-weight: bold;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.input-group button:hover {
+  background: #ffae00;
+}
+.footer-text {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+.footer-text span {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+
+/* ===== ANIMATED FOOTER - bilkul Header jaisa ===== */
+.site-footer {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.9); /* اندر کالا */
+  color: white;
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  background-size: 400%;
+  z-index: -1;
+  animation: glowing 20s linear infinite; /* یہی حرکت دے گا */
+}
+
+.site-footer p {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffd700; /* سونے والا ٹیکسٹ */
+  margin: 0;
+}
+
+@keyframes glowing {
+ 0% { background-position: 0 0;}
+ 50% { background-position: 400% 0;}
+ 100% {background-position: 0 0;}
+}
